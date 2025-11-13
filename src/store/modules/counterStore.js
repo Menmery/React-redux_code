@@ -13,16 +13,19 @@ const counterStore = createSlice({
     },
     decrement(state) {
       state.count--
+    },
+    addToNum(state, action) {
+      state.count = action.payload
     }
   }
 })
 
 // 解构出来actionCreater函数
-const { increment, decrement } = counterStore.actions
+const { increment, decrement, addToNum } = counterStore.actions
 // 获取reducer
 const reducer = counterStore.reducer
 
 // 按需导出actionCreater
-export { increment, decrement }
+export { increment, decrement, addToNum }
 // 导出reducer
 export default reducer
